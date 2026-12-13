@@ -432,8 +432,7 @@ internal fun numberWheelRowHeight(): Dp = maxOf(
 internal fun NumberWheelSelectionFrame(modifier: Modifier = Modifier) {
     val palette = LocalAppPalette.current
     Box(modifier.fillMaxWidth().height(numberWheelRowHeight())
-        .background(Color(palette.selectionColor), RoundedCornerShape(Radius.SM))
-        .border(1.dp, Color(palette.controlBorderOn(palette.card)), RoundedCornerShape(Radius.SM)))
+        .background(Color(palette.selectionColor), androidx.compose.ui.graphics.RectangleShape))
 }
 
 @Composable

@@ -390,18 +390,11 @@ internal fun calendarYearRange(currentYear: Int): IntRange {
 internal fun calendarPickerYear(displayedYear: Int, range: IntRange): Int = displayedYear.coerceIn(range)
 
 internal fun calendarRingColor(
-    selected: Boolean,
-    selectionColor: Int,
-    cardColor: Int,
+    @Suppress("UNUSED_PARAMETER") selected: Boolean,
+    @Suppress("UNUSED_PARAMETER") selectionColor: Int,
+    @Suppress("UNUSED_PARAMETER") cardColor: Int,
     lightSurface: Boolean,
-    emphasisColor: Int = 0xFF202020.toInt(),
-): Int = if (selected) {
-    ensureContrast(selectionColor, cardColor, 3.0)
-} else if (lightSurface) {
-    emphasisColor
-} else {
-    0xFFFFFFFF.toInt()
-}
+): Int = if (lightSurface) 0xFFBFC3C5.toInt() else 0xFFFFFFFF.toInt()
 
 internal enum class CalendarTone { PAST, FESTIVAL, HOLIDAY, NORMAL }
 
@@ -434,7 +427,6 @@ internal fun DayCell(
         selectionColor = palette.selectionColor,
         cardColor = palette.card,
         lightSurface = ColorMath.isLight(palette.surface),
-        emphasisColor = palette.primary,
     )
     Column(
         modifier = modifier.height(calendarCellHeight()).padding(Space.XS / 2)

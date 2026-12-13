@@ -6,10 +6,9 @@
 ## 构建
 
 准备 JDK 17+、Android SDK 35、Build Tools 36.0.0，在仓库根目录执行 README 中的构建命令。
-签名密钥始终留在仓库外；保留既有证书，不重新生成。签名构建在专用进程中提供四项环境变量：
+签名密钥始终留在仓库外；正式签名构建使用既有证书，不重新生成。签名构建在专用进程中提供四项环境变量：
 `CUMULO_KEYSTORE_PATH`、`CUMULO_KEY_ALIAS`、`CUMULO_KEYSTORE_PASSWORD`、`CUMULO_KEY_PASSWORD`。
 四项须全部提供，路径须为仓库外绝对路径。未提供时生成未签名 release，仅用于 R8 校验。
-证书 SHA-256：`B02F6443FED8D6CCECF688344145B177D372FA39176378DABEC7215B920A7CEB`。
 不得输出口令、把密钥提交进仓库或用新的证书覆盖现有身份。
 
 ## 校验与手机安装
@@ -35,5 +34,5 @@ adb -s <目标设备> shell am start -W -n app.cumulo.mobile/cumulo.ui.MainActiv
 
 ## 回退
 
-`codex/mobile-ui-baseline` 是清理后的手机 UI 修改前回退点，开发位于 `codex/mobile-ui`。
-项目外源码恢复包提供清理前源码恢复。安装旧版本前核对签名；数据库结构变化时需要与相应版本匹配的数据重置或备份恢复。
+`main` 当前提交为本轮恢复基线。需要回退时从 Git 记录中选择要恢复的提交，再构建安装。
+安装旧版本前核对签名；数据库结构变化时需要与相应版本匹配的数据重置或备份恢复。

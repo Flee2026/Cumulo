@@ -1,7 +1,7 @@
 # Cumulo · 个人成长记录
 
 Android 14+ 的本地优先应用，使用 Kotlin、Compose 与 SQLite。记录任务、习惯、维度和计划，不提供惩罚或行为建议。
-应用 ID 为 `app.cumulo.mobile`，当前未发行版本为 **1.0.0（1）**。
+应用 ID 为 `app.cumulo.mobile`，当前版本为 **1.0.0**。
 
 ## 当前结构
 
@@ -12,7 +12,7 @@ Android 14+ 的本地优先应用，使用 Kotlin、Compose 与 SQLite。记录�
 - `docs/`：产品契约、架构、构建方法与当前验收结果。
 
 SQLite 是运行时存储，Markdown／JSON 是交换格式；出厂维度与节假日也从 Markdown 资产读取。
-版本以构建配置为准，先读源码，截图和旧构建产物不作为实现依据。
+版本以构建配置为准，先读源码，截图和旧构建产物不作为实现依据。项目使用单一 `main` 分支。
 
 ## 构建与验证
 

@@ -36,14 +36,11 @@ class CalendarToneTest {
         assertEquals(2030, calendarPickerYear(2030, range))
     }
 
-    @Test fun `today ring uses a dark neutral in light theme and bright neutral in dark theme`() {
-        assertEquals(0xFF202020.toInt(), calendarRingColor(false, 0xFF000000.toInt(), 0xFFFFFFFF.toInt(), true))
+    @Test fun `selected and today rings use adaptive neutral frames`() {
+        assertEquals(0xFFBFC3C5.toInt(), calendarRingColor(false, 0xFF000000.toInt(), 0xFFFFFFFF.toInt(), true))
         assertEquals(0xFFFFFFFF.toInt(), calendarRingColor(false, 0xFF000000.toInt(), 0xFF000000.toInt(), false))
-    }
-
-    @Test fun `selected ring color takes priority over the today neutral`() {
         assertEquals(
-            0xFF000000.toInt(),
+            0xFFFFFFFF.toInt(),
             calendarRingColor(true, 0xFF000000.toInt(), 0xFFFFFFFF.toInt(), lightSurface = false),
         )
     }

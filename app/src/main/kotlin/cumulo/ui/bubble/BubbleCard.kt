@@ -1,7 +1,6 @@
 package cumulo.ui.bubble
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,7 +20,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -87,13 +89,36 @@ fun BubbleCard(
             .height(taskRowHeight())
             .clip(shape)
             .background(Color(background))
-            .then(
-                if (bordered) Modifier.border(
-                    if (selected) BorderWidth.SELECTED else BorderWidth.THIN,
-                    if (selected) Color(selectionOutline) else Color(blendColor(background, borderForeground, 0.14f)),
-                    shape,
-                ) else Modifier,
-            ),
+            .then(if (bordered) Modifier.drawBehind {
+                val stroke = (if (selected) BorderWidth.SELECTED else BorderWidth.THIN).toPx()
+                val inset = stroke / 2f
+                val left = inset
+                val top = inset
+                val right = size.width - inset
+                val bottom = size.height - inset
+                val radius = Radius.SM.toPx().coerceAtMost(minOf(size.width, size.height) / 2f)
+                val topRadius = if (flatTopCorners) 0f else radius
+                val bottomRadius = if (flatBottomCorners) 0f else radius
+                val path = Path().apply {
+                    if (flatTopCorners) moveTo(right, top) else moveTo(left + topRadius, top)
+                    if (!flatTopCorners) lineTo(right - topRadius, top)
+                    if (topRadius > 0f) quadraticTo(right, top, right, top + topRadius)
+                    lineTo(right, bottom - bottomRadius)
+                    if (bottomRadius > 0f) quadraticTo(right, bottom, right - bottomRadius, bottom)
+                    else lineTo(right, bottom)
+                    lineTo(left + bottomRadius, bottom)
+                    if (bottomRadius > 0f) quadraticTo(left, bottom, left, bottom - bottomRadius)
+                    else lineTo(left, bottom)
+                    lineTo(left, top + topRadius)
+                    if (topRadius > 0f) quadraticTo(left, top, left + topRadius, top)
+                }
+                drawPath(
+                    path = path,
+                    color = if (selected) Color(selectionOutline)
+                    else Color(blendColor(background, borderForeground, 0.14f)),
+                    style = Stroke(width = stroke),
+                )
+            } else Modifier),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(
