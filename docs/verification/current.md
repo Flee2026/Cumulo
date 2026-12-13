@@ -1,7 +1,7 @@
 # 当前源码验证
 
 日期：2026-12-14（Asia/Singapore）
-源码提交：`e43507c`（Cumulo 1.0.0 mobile UI baseline）
+源码提交：`fccba31`（Cumulo 1.0.0 mobile UI baseline）
 包名：`app.cumulo.mobile`
 版本：`1.0.0`，`versionCode=1`
 
