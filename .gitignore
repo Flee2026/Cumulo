@@ -1,0 +1,29 @@
+# T00：构建产物与本机文件不入配置库（SCMP §4）
+*.iml
+.gradle/
+.kotlin/
+build/
+# IntelliJ/Eclipse 风格的模块输出目录（`core-domain/bin/`）。
+# Gradle 不用它，但 IDE 里"Build Module"会生成；它不在 `build/` 下，所以单独忽略。
+bin/
+local.properties
+captures/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.dpapi
+
+# 节假日资产生成器（tools/）的解释器副产物
+__pycache__/
+*.py[cod]
+.venv/
+
+# 根目录的一次性观测文件（截图 / 设备库副本），不入库
+.tmp-*
+
+# 系统
+.DS_Store
+# Editor workspace
+.vscode/

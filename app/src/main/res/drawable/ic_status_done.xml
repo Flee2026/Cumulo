@@ -1,0 +1,19 @@
+<!-- 已完成：方框内打勾。
+     形状刻意沿用「空心方框 + 内部记号」，而不是换成实心圆或对勾本身——
+     这样同一列里四行状态的对齐与占位完全一致，扫视时不会因为形状变了而跳位。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <path
+      android:strokeColor="@color/text_light"
+      android:strokeWidth="2"
+      android:fillColor="@android:color/transparent"
+      android:pathData="M5,5 L19,5 L19,19 L5,19 Z" />
+  <path
+      android:strokeColor="@color/text_light"
+      android:strokeWidth="2"
+      android:fillColor="@android:color/transparent"
+      android:pathData="M8.5,12 L11,14.5 L15.5,9.5" />
+</vector>

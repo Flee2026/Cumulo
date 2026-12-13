@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <!--
+    通知状态栏小图标（stat icon）。
+    ⚠ 必须是**单色**且带透明背景：Android 5.0+ 会把非透明像素整体涂白，
+    彩色图标在状态栏里会变成一坨白块。所以这里只有一条白色 path，没有 tint。
+  -->
+  <path
+      android:fillColor="@android:color/white"
+      android:pathData="M11,10 L13,10 L13,14 L17,14 L17,16 L11,16 L11,10 Z" />
+</vector>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- T30 / FR-NOT-04：通知渠道文案。原硬编码在 NotificationChannelRegistrar.labelOf 中，
+     现统一迁到 strings.xml，翻译与文案修改无需改 Kotlin（见 B121）。 -->
+<resources>
+    <string name="app_name">Cumulo</string>
+
+    <!-- 通知渠道：name（系统设置中显示给用户）与 description -->
+    <string name="notification_channel_scheduled_task_name">任务与习惯提醒</string>
+    <string name="notification_channel_scheduled_task_description">到点显示通知、播放提示音并短暂振动。</string>
+
+    <string name="notification_channel_missed_day_name">未打卡</string>
+    <string name="notification_channel_missed_day_description">昨日未完成日常事项的汇总通知。</string>
+
+    <string name="notification_channel_achievement_name">成就</string>
+    <string name="notification_channel_achievement_description">连续打卡与里程碑成就通知。</string>
+
+    <string name="notification_channel_reminder_name">日常</string>
+    <string name="notification_channel_reminder_description">每日日常事项的静默提醒，不发声。</string>
+
+    <string name="notification_channel_system_name">系统</string>
+    <string name="notification_channel_system_description">系统级状态与连续打卡通知，不发声。</string>
+
+    <string name="notification_channel_flow_alert_name">状态提示</string>
+    <string name="notification_channel_flow_alert_description">专注状态异常的提示通知，默认关闭。</string>
+
+    <string name="notification_channel_import_result_name">导入结果</string>
+    <string name="notification_channel_import_result_description">数据导入结果的回执通知。</string>
+
+    <string name="notification_channel_widget_name">小部件</string>
+    <string name="notification_channel_widget_description">桌面小部件一键打卡的回执通知。</string>
+</resources>

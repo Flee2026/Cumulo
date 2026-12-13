@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- T00 / G13：启动器图标（Adaptive Icon）。
+     minSdk 34 ≥ 26，因此只需要 adaptive 一种形态，不必再备 PNG 位图。
+
+     为什么是 XML 而不是 PNG：PNG 是二进制，仓库里无法"凭空生成"，
+     于是 `MissingApplicationIcon` 曾被直接 disable 掉（见 app/build.gradle.kts）。
+     而 adaptive icon 的 background / foreground 都可以是 vector drawable，
+     纯文本即可交付——G13 因此不依赖任何构建工具就能消除。 -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <!-- 单色图标（Android 13+ 主题图标）：取前景的轮廓，不带底色。 -->
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>

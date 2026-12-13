@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- T30 / FR-NOT-04：8 个通知渠道的 name 与 description 文案真源。
+     放在 res/xml 而非 Kotlin，让多语言翻译与文案修改不必改代码（见 B121）。
+     注册逻辑见 cumulo.app.notify.NotificationChannelRegistrar。 -->
+<notification-channels xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- HIGH 级任务渠道允许系统显示悬浮提醒；其他 DEFAULT 渠道保留原行为。 -->
+    <channel
+        id="cumulo_task_reminders"
+        importance="high"
+        name="@string/notification_channel_scheduled_task_name"
+        description="@string/notification_channel_scheduled_task_description" />
+
+    <channel
+        id="missed_day"
+        importance="default"
+        name="@string/notification_channel_missed_day_name"
+        description="@string/notification_channel_missed_day_description" />
+
+    <channel
+        id="achievement"
+        importance="default"
+        name="@string/notification_channel_achievement_name"
+        description="@string/notification_channel_achievement_description" />
+
+    <!-- LOW 级：无声、不进状态栏 -->
+    <channel
+        id="reminder"
+        importance="low"
+        name="@string/notification_channel_reminder_name"
+        description="@string/notification_channel_reminder_description" />
+
+    <channel
+        id="system"
+        importance="low"
+        name="@string/notification_channel_system_name"
+        description="@string/notification_channel_system_description" />
+
+    <channel
+        id="flow_alert"
+        importance="low"
+        name="@string/notification_channel_flow_alert_name"
+        description="@string/notification_channel_flow_alert_description"
+        enabled="false" />
+
+    <channel
+        id="import_result"
+        importance="low"
+        name="@string/notification_channel_import_result_name"
+        description="@string/notification_channel_import_result_description" />
+
+    <channel
+        id="widget"
+        importance="low"
+        name="@string/notification_channel_widget_name"
+        description="@string/notification_channel_widget_description" />
+
+</notification-channels>

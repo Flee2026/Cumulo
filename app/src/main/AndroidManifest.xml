@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- T29：接收开机广播以重建闹钟。未申请 RECEIVE_BOOT_COMPLETED 时
+         BOOT_COMPLETED 根本不会送达，重启后全部提醒静默丢失。 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- 精确闹钟。minSdk 34 上 SCHEDULE_EXACT_ALARM 默认不授予，
+         未声明时 AlarmManager.setExactAndAllowWhileIdle 直接抛 SecurityException，
+         表现为"提醒全部静默丢失"而不是"延后"——必须显式声明并用
+         canScheduleExactAlarms() 在调用前守卫。 -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <!-- Android 13+ 通知是运行时权限：不声明则 checkSelfPermission 永远返回 DENIED，
+         通知渠道建了也发不出。 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.GET_CONTENT" />
+            <category android:name="android.intent.category.OPENABLE" />
+            <data android:mimeType="*/*" />
+        </intent>
+    </queries>
+
+    <application
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.Cumulo">
+
+        <!-- launchMode=singleTop：点通知直达某个时刻时复用栈顶的实例
+             （onNewIntent），而不是在它上面再压一个 MainActivity——
+             否则用户按返回会回到"上一个"首页而不是退出。 -->
+        <activity
+            android:name="cumulo.ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 通知动作接收端。**不注册 intent-filter**：
+             它的 PendingIntent 由 NotifyActions 显式构造（exported=false + 显式 Intent），
+             用 intent-filter 匹配自定义 action 反而多一条能被别的组件仿冒的路。
+             动作 → 领域命令 → 唯一写入路径，绝不直写数据库。 -->
+        <receiver
+            android:name="cumulo.app.notify.NotifyActionReceiver"
+            android:exported="false" />
+
+        <service
+            android:name="cumulo.app.notify.ReminderAlarmService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- T27：闹钟到点接收端。AlarmIntent 只携带 occurrence_id，
+             收到后按 id 重新读库，故此 receiver 不需要任何业务数据。 -->
+        <receiver
+            android:name="cumulo.app.notify.AlarmFiredReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="cumulo.intent.action.ALARM_FIRED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- T29：对账触发点。
+             **不注册 LOCKED_BOOT_COMPLETED**（B115）：该广播在首次解锁前送达，
+             而数据库位于凭据加密存储，此时打开会抛异常。
+             要支持它必须 directBootAware + 迁移到设备加密存储，代价大于收益。 -->
+        <receiver
+            android:name="cumulo.app.boot.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>
